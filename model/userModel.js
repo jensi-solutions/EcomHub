@@ -1,12 +1,13 @@
-import { DataTypes } from 'sequelize';
-import sequelize from "../config/dbconection.js";
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/dbconection.js";
+import { v4 as uuidv4 } from "uuid";
 
 const User = sequelize.define(
-  'users',
+  "users",
   {
     id: {
       type: DataTypes.UUID,
-      defaultValue = DataTypes.UUIDV4,
+      defaultValue: () => uuidv4,
       primaryKey: true,
     },
     first_name: {
@@ -51,11 +52,13 @@ const User = sequelize.define(
     },
   },
   {
-    timestemps: true,
+    timestamps: true,
     underscore: true,
     peranoid: true,
-    createdAt: created_at,
-    updatedAt: updated_at,
-    deletedAt: deleted_at
+    createdAt: "created_at",
+    updatedAt: "updated_at",
+    deletedAt: "deleted_at",
   },
 );
+
+export default User;
